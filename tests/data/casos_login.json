@@ -1,0 +1,15 @@
+[
+  {
+    "id": "credenciales-validas",
+    "username": "standard_user",
+    "password": "secret_sauce",
+    "expected": "success"
+  },
+  {
+    "id": "contrasena-incorrecta",
+    "username": "standard_user",
+    "password": "wrong_password",
+    "expected": "error",
+    "expected_error": "Username and password do not match"
+  }
+]
