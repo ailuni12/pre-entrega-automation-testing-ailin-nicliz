@@ -2,5 +2,16 @@
 /.pytest_cache
 /tests/__pycache__
 /pages/__pycache__
-test.py
+
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+.venv/
+venv/
+env/
+
+.env
+.env.*
+
 docs/
