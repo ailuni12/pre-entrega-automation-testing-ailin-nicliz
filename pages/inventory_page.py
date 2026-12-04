@@ -44,10 +44,15 @@ class InventoryPage:
           raise ValueError(f"No se encontró el producto: {nombre_producto}")
 
     def obtener_cantidad_carrito(self) -> int:
-          contador = self.wait.until(
-               EC.visibility_of_element_located(self.CARRITO_BADGE)
-          )
-          return int(contador.text)
+          self.wait.until(
+                EC.visibility_of_element_located(self.CARRITO_LINK)
+            )
+          self.wait.until(
+                EC.visibility_of_element_located(self.CARRITO_BADGE)
+            )
+          badge = self.driver.find_elements(*self.CARRITO_BADGE)
+
+          return int(badge[0].text) if badge else 0
 
     def click_carrito_link(self) -> None:
           self.wait.until(
