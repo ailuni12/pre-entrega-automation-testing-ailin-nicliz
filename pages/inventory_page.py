@@ -47,9 +47,6 @@ class InventoryPage:
           self.wait.until(
                 EC.visibility_of_element_located(self.CARRITO_LINK)
             )
-          self.wait.until(
-                EC.visibility_of_element_located(self.CARRITO_BADGE)
-            )
           badge = self.driver.find_elements(*self.CARRITO_BADGE)
 
           return int(badge[0].text) if badge else 0
