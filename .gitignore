@@ -1,5 +1,6 @@
 /__pycache__
 /.pytest_cache
 /tests/__pycache__
+/pages/__pycache__
 test.py
 docs/
