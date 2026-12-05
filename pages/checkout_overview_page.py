@@ -18,7 +18,7 @@ class CheckoutOverviewPage:
         return elemento.text
 
     def listar_productos(self) -> list[str]:
-        self.wait.until(EC.visibility_of_element_located(self.TITLE))
+        self.wait.until(EC.visibility_of_element_located(self.TITULO))
         elementos = self.driver.find_elements(*self.NOMBRE_PRODUCTOS)
         return [elemento.text for elemento in elementos]
 

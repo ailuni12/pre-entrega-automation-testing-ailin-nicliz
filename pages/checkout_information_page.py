@@ -28,4 +28,5 @@ class CheckoutInformationPage:
             campo.clear()
             campo.send_keys(valor)
 
-        self.wait.until(EC.element_to_be_clickable(self.CONTINUE_BUTTON)).click()
+        self.wait.until(EC.element_to_be_clickable(self.BOTON_CONTINUE)).click()
+        self.wait.until(EC.url_contains("checkout-step-two.html"))
