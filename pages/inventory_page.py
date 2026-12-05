@@ -28,6 +28,12 @@ class InventoryPage:
     def obtener_cantidad_items(self) -> int:
           return len(self.driver.find_elements(*self.CATALOGO_ITEM))
 
+    def listar_productos(self) -> list[str]:
+            elementos = self.wait.until(
+                  EC.presence_of_all_elements_located(self.NOMBRE_ITEM)
+            )
+            return [elemento.text for elemento in elementos]
+
     def agregar_item_carrito(self, nombre_producto: str) -> None:
           items = self.wait.until(
                 EC.presence_of_all_elements_located(self.CATALOGO_ITEM)
