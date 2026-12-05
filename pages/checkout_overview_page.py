@@ -18,7 +18,7 @@ class CheckoutOverviewPage:
     def obtener_titulo(self) -> str:
         logger.info("Obteniendo Título de la sección")
         elemento = self.wait.until(EC.visibility_of_element_located(self.TITULO))
-        logger.info("Título obtenido: {elemento.text}")
+        logger.info("Título obtenido: %s", elemento.text)
         return elemento.text
 
     def listar_productos(self) -> list[str]:

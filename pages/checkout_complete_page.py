@@ -18,5 +18,5 @@ class CheckoutCompletePage:
         elemento = self.wait.until(
             EC.visibility_of_element_located(self.HEADER_CONFIRMACION)
         )
-        logger.info("Se obtuvo el mensaje: '{elemento.text}'")
+        logger.info("Se obtuvo el mensaje: %s", elemento.text)
         return elemento.text

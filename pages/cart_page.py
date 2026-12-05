@@ -21,7 +21,7 @@ class CartPage:
         titulo = self.wait.until(
             EC.visibility_of_element_located(self.TITULO)
         )
-        logger.info("Se obtuvo el título: '{titulo.text}'")
+        logger.info("Se obtuvo el título: %s", titulo.text)
         return titulo.text
 
     def listar_productos(self) -> list[str]:
