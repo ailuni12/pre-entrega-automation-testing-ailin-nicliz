@@ -1,0 +1,67 @@
+2026-12-05 20:28:34 [INFO] WDM: ====== WebDriver manager ======
+2026-12-05 20:28:35 [INFO] WDM: Driver [C:\Users\Ailu\.wdm\drivers\chromedriver\win64\159.0.8154.33\chromedriver-win64/chromedriver.exe] found in cache by browser version
+2026-12-05 20:28:41 [INFO] WDM: ====== WebDriver manager ======
+2026-12-05 20:28:42 [INFO] WDM: Driver [C:\Users\Ailu\.wdm\drivers\chromedriver\win64\159.0.8154.33\chromedriver-win64/chromedriver.exe] found in cache by browser version
+2026-12-05 20:28:43 [INFO] pages.login_page: Abriendo la página de SauceDemo
+2026-12-05 20:28:43 [INFO] pages.login_page: Completando Usuario
+2026-12-05 20:28:43 [INFO] pages.login_page: Completando Contraseña
+2026-12-05 20:28:44 [INFO] pages.login_page: Formulario Login Enviado
+2026-12-05 20:28:44 [INFO] pages.inventory_page: Esperando la carga completa de los items
+2026-12-05 20:28:44 [INFO] pages.inventory_page: Agregando items al carrito
+2026-12-05 20:28:44 [INFO] pages.inventory_page: Haciendo click en el carrito
+2026-12-05 20:28:44 [INFO] pages.cart_page: Localizando items agregados al carrito
+2026-12-05 20:28:44 [INFO] pages.cart_page: Procediendo al Checkout
+2026-12-05 20:28:44 [INFO] pages.checkout_information_page: Completando Datos
+2026-12-05 20:28:45 [INFO] pages.checkout_information_page: Avanzando a la siguiente pantalla
+2026-12-05 20:28:45 [INFO] pages.checkout_overview_page: Obteniendo Título de la sección
+2026-12-05 20:28:45 [INFO] pages.checkout_overview_page: Título obtenido: Checkout: Overview
+2026-12-05 20:28:45 [INFO] pages.checkout_overview_page: Identificando productos en el carrito
+2026-12-05 20:28:45 [INFO] pages.checkout_overview_page: Finalizando compra.
+2026-12-05 20:28:45 [INFO] pages.checkout_complete_page: Observando mensaje de confirmación
+2026-12-05 20:28:45 [INFO] pages.checkout_complete_page: Se obtuvo el mensaje: Thank you for your order!
+2026-12-05 20:28:47 [INFO] WDM: ====== WebDriver manager ======
+2026-12-05 20:28:48 [INFO] WDM: Driver [C:\Users\Ailu\.wdm\drivers\chromedriver\win64\159.0.8154.33\chromedriver-win64/chromedriver.exe] found in cache by browser version
+2026-12-05 20:28:49 [INFO] pages.login_page: Abriendo la página de SauceDemo
+2026-12-05 20:28:50 [INFO] pages.login_page: Completando Usuario
+2026-12-05 20:28:50 [INFO] pages.login_page: Completando Contraseña
+2026-12-05 20:28:50 [INFO] pages.login_page: Formulario Login Enviado
+2026-12-05 20:28:50 [INFO] pages.inventory_page: Obteniendo el título de la sección
+2026-12-05 20:28:50 [INFO] pages.inventory_page: Obteniendo cantidad de items
+2026-12-05 20:28:52 [INFO] WDM: ====== WebDriver manager ======
+2026-12-05 20:28:53 [INFO] WDM: Driver [C:\Users\Ailu\.wdm\drivers\chromedriver\win64\159.0.8154.33\chromedriver-win64/chromedriver.exe] found in cache by browser version
+2026-12-05 20:28:54 [INFO] pages.login_page: Abriendo la página de SauceDemo
+2026-12-05 20:28:55 [INFO] pages.login_page: Completando Usuario
+2026-12-05 20:28:55 [INFO] pages.login_page: Completando Contraseña
+2026-12-05 20:28:55 [INFO] pages.login_page: Formulario Login Enviado
+2026-12-05 20:28:55 [INFO] pages.inventory_page: Listando items encontrados
+2026-12-05 20:28:58 [INFO] WDM: ====== WebDriver manager ======
+2026-12-05 20:28:58 [INFO] WDM: Driver [C:\Users\Ailu\.wdm\drivers\chromedriver\win64\159.0.8154.33\chromedriver-win64/chromedriver.exe] found in cache by browser version
+2026-12-05 20:29:00 [INFO] pages.login_page: Abriendo la página de SauceDemo
+2026-12-05 20:29:00 [INFO] pages.login_page: Completando Usuario
+2026-12-05 20:29:00 [INFO] pages.login_page: Completando Contraseña
+2026-12-05 20:29:01 [INFO] pages.login_page: Formulario Login Enviado
+2026-12-05 20:29:01 [INFO] pages.inventory_page: Esperando la carga completa de los items
+2026-12-05 20:29:01 [INFO] pages.inventory_page: Agregando items al carrito
+2026-12-05 20:29:01 [INFO] pages.inventory_page: Esperando la carga completa de los items
+2026-12-05 20:29:01 [INFO] pages.inventory_page: Agregando items al carrito
+2026-12-05 20:29:01 [INFO] pages.inventory_page: Esperando la carga completa de los items
+2026-12-05 20:29:01 [INFO] pages.inventory_page: Agregando items al carrito
+2026-12-05 20:29:01 [INFO] pages.inventory_page: Esperando la carga completa de los items
+2026-12-05 20:29:01 [INFO] pages.inventory_page: Agregando items al carrito
+2026-12-05 20:29:02 [INFO] pages.inventory_page: Obteniendo cantidad de elementos agregados al carrito...
+2026-12-05 20:29:02 [INFO] pages.inventory_page: Hay {badge} productos agregados en el carrito
+2026-12-05 20:29:02 [INFO] pages.inventory_page: Haciendo click en el carrito
+2026-12-05 20:29:02 [INFO] pages.cart_page: Localizando items agregados al carrito
+2026-12-05 20:29:04 [INFO] WDM: ====== WebDriver manager ======
+2026-12-05 20:29:05 [INFO] WDM: Driver [C:\Users\Ailu\.wdm\drivers\chromedriver\win64\159.0.8154.33\chromedriver-win64/chromedriver.exe] found in cache by browser version
+2026-12-05 20:29:06 [INFO] pages.login_page: Abriendo la página de SauceDemo
+2026-12-05 20:29:07 [INFO] pages.login_page: Completando Usuario
+2026-12-05 20:29:07 [INFO] pages.login_page: Completando Contraseña
+2026-12-05 20:29:07 [INFO] pages.login_page: Formulario Login Enviado
+2026-12-05 20:29:07 [INFO] pages.inventory_page: Obteniendo el título de la sección
+2026-12-05 20:29:10 [INFO] WDM: ====== WebDriver manager ======
+2026-12-05 20:29:10 [INFO] WDM: Driver [C:\Users\Ailu\.wdm\drivers\chromedriver\win64\159.0.8154.33\chromedriver-win64/chromedriver.exe] found in cache by browser version
+2026-12-05 20:29:11 [INFO] pages.login_page: Abriendo la página de SauceDemo
+2026-12-05 20:29:12 [INFO] pages.login_page: Completando Usuario
+2026-12-05 20:29:12 [INFO] pages.login_page: Completando Contraseña
+2026-12-05 20:29:12 [INFO] pages.login_page: Formulario Login Enviado
