@@ -34,3 +34,8 @@ def test_eliminar_post():
 
     assert response.status_code == 200
     assert response.json() == {}
+
+def test_obtener_post_inexistente():
+    response = requests.get(f"{BASE_URL}/999999", timeout=10)
+
+    assert response.status_code == 404
