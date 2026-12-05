@@ -1,191 +1,96 @@
-# Pre-Entrega Automation Testing – SauceDemo
+# Framework de Automatización QA
 
-Proyecto de automatización de pruebas E2E sobre [saucedemo.com](https://www.saucedemo.com/), una aplicación web demo diseñada para prácticas de testing. Desarrollado como pre-entrega del curso de **Automatización QA**.
+Framework de pruebas automatizadas para [SauceDemo](https://www.saucedemo.com/) y la API pública [JSONPlaceholder](https://jsonplaceholder.typicode.com/). Proyecto final del curso de Automatización QA de Talento Tech 2026.
 
----
+## Objetivo
 
-## 📌 Propósito del proyecto
+Automatizar flujos web con Selenium y pruebas de API con Requests, organizando la interacción de UI mediante Page Object Model (POM). Pytest ejecuta los casos y pytest-html genera reportes HTML.
 
-Aplicar los conocimientos adquiridos en el curso para automatizar flujos básicos de navegación web utilizando **Selenium WebDriver** y **Python**, demostrando capacidad para:
+## Tecnologías
 
-- Interactuar con elementos web.
-- Aplicar estrategias de localización (ID, Class Name, CSS Selector).
-- Validar estados de la interfaz (URLs, títulos, presencia de elementos).
-- Estructurar un proyecto de testing mantenible y escalable.
+- Python 3.11
+- Pytest
+- Selenium WebDriver y webdriver-manager
+- Requests
+- pytest-html
+- Git y GitHub
 
-Los casos de prueba automatizados cubren:
-
-1. **Login** con credenciales válidas y validación de redirección.
-2. **Verificación del catálogo** de productos (título, presencia de items, nombre y precio).
-3. **Interacción con el carrito**: agregar producto, verificar contador y confirmar que aparece en el carrito.
-
----
-
-## 🛠 Tecnologías utilizadas
-
-| Tecnología | Uso |
-|---|---|
-| **Python 3.11** | Lenguaje principal |
-| **Pytest** | Framework de testing |
-| **Selenium WebDriver** | Automatización del navegador |
-| **webdriver-manager** | Gestión automática del ChromeDriver |
-| **pytest-html** | Generación de reportes HTML |
-| **Git / GitHub** | Control de versiones |
-
----
-
-## 📂 Estructura del proyecto
+## Estructura
 
 ```
-pre-entrega-automation-testing-[nombre-apellido]/
-│
+.
+├── pages/
+│   ├── login_page.py
+│   ├── inventory_page.py
+│   ├── cart_page.py
+│   ├── checkout_information_page.py
+│   ├── checkout_overview_page.py
+│   └── checkout_complete_page.py
 ├── tests/
-│   └── test_saucedemo.py        # Casos de prueba automatizados
-│
-├── utils/
-│   └── helpers.py               # Funciones auxiliares (esperas, screenshots, etc.)
-│
-├── reports/                     # Reportes HTML y capturas de pantalla
-│   └── .gitkeep
-│
-├── conftest.py                  # Fixtures de pytest (driver, hooks de captura)
-├── .gitignore
+│   ├── data/
+│   │   ├── casos_login.json
+│   │   └── lista_productos.json
+│   ├── test_login.py
+│   ├── test_inventario.py
+│   ├── test_checkout.py
+│   ├── test_api.py
+│   └── test_captura.py
+├── reports/              # Reportes, logs y capturas generados
+├── conftest.py           # Fixtures del navegador y hook de screenshots
+├── pytest.ini            # Configuración de logging de Pytest
+├── requirements.txt
 └── README.md
 ```
+## Pruebas incluidas
 
----
+### UI — SauceDemo
+- Login válido e inválido, con casos parametrizados desde `tests/data/casos_login.json`.
+- Verificación del catálogo y los productos esperados, definidos en `tests/data/lista_productos.json`.
+- Agregado de productos al carrito y comprobación de su contenido.
+- Flujo de compra completo hasta la pantalla de confirmación.
+- Las pruebas usan fixtures de Pytest con un navegador nuevo por caso. Las interacciones de cada página están separadas en clases POM.
 
-## ⚙️ Instalación de dependencias
+### API — JSONPlaceholder
 
-### 1. Clonar el repositorio
+En `tests/test_api.py` se prueban los métodos GET, POST y DELETE, además de un GET a un recurso inexistente. Se validan códigos HTTP y contenido JSON.
 
-```bash
-git clone https://github.com/ailuni12/pre-entrega-automation-testing-ailin-nicliz.git
-cd pre-entrega-automation-testing-ailin-nicliz
+JSONPlaceholder es una API de demostración: las operaciones de creación y eliminación se simulan y no persisten los cambios.
+
+### Screenshots y logging
+Cuando falla una prueba de UI, `conftest.py` guarda una captura con fecha/hora y nombre del test en `reports/screenshots/`, y la adjunta al reporte HTML.
+
+Pytest registra mensajes de ejecución en la consola y en `reports/pytest.log`, según `pytest.ini`.
+
+## Instalación
+Se requiere Python 3.11 y Google Chrome.
 ```
+git clone https://github.com/ailuni12/entrega-final-automation-testing-ailin-nicliz.git
+cd entrega-final-automation-testing-ailin-nicliz
 
-### 2. Crear y activar un entorno virtual (recomendado)
-
-**Windows:**
-```bash
-python -m venv venv
-venv\Scripts\activate
+python -m venv .venv
+.venv\Scripts\activate
+python -m pip install -r requirements.txt
 ```
-
-**macOS / Linux:**
-```bash
-python3 -m venv venv
-source venv/bin/activate
+## Ejecución
+Ejecutar la suite habitual —sin el test demostrativo de fallo intencional— y crear un reporte HTML:
 ```
-
-### 3. Instalar dependencias
-
-```bash
-pip install -r requirements.txt
+python -m pytest -v tests\test_login.py tests\test_inventario.py tests\test_checkout.py tests\test_api.py --html=reports\reporte_final.html --self-contained-html
 ```
-
-Contenido de `requirements.txt`:
+Ejecutar solo las pruebas de API:
 ```
-pytest
-pytest-html
-selenium
-webdriver-manager
+python -m pytest -v tests\test_api.py --html=reports\reporte_api.html --self-contained-html
 ```
-
-> ⚠️ Asegurate de tener **Google Chrome** instalado. `webdriver-manager` descarga automáticamente la versión correcta de ChromeDriver.
-
----
-
-## ▶️ Ejecución de las pruebas
-
-### Ejecutar todos los tests
-
-```bash
-pytest -v
+### Demostración de captura
+`tests/test_captura.py` provoca deliberadamente una aserción fallida para demostrar la captura automática. Al ejecutarlo, Pytest reportará un fallo intencional y terminará con código de salida distinto de cero:
 ```
-
-### Ejecutar con reporte HTML
-
-```bash
-pytest tests/test_saucedemo.py -v --html=reports/reporte.html --self-contained-html
+python -m pytest -v tests\test_captura.py --html=reports\reporte_captura.html --self-contained-html
 ```
+## Interpretación de resultados
+Abre el archivo HTML generado en `reports/` para consultar el estado, duración y detalles de cada prueba. Las capturas asociadas a fallos se muestran como adjuntos del reporte y también se guardan en `reports/screenshots/`. El log de ejecución se encuentra en `reports/pytest.log`.
 
-### Ejecutar un test específico
+## Repositorio
+https://github.com/ailuni12/entrega-final-automation-testing-ailin-nicliz
 
-```bash
-pytest tests/test_saucedemo.py::test_01_login -v
-```
+## Autora
+Ailin Nicliz — Automatización QA, Talento Tech 2026.
 
-### Ejecutar generando capturas automáticas en caso de fallo
-
-Las capturas se guardan automáticamente en `reports/` cuando un test falla (configurado en `conftest.py`).
-
----
-
-## 🧪 Casos de prueba implementados
-
-| ID | Test | Descripción | Validaciones |
-|---|---|---|---|
-| TC-01 | `test_01_login` | Login con `standard_user` / `secret_sauce` | Redirección a `/inventory.html` |
-| TC-02 | `test_02_verificar_inventario` | Verificación del catálogo | Título `Swag Labs` y sección `Products` |
-| TC-03 | `test_03_verificar_inventario` | Presencia y contenido de productos | Al menos 1 item y primer nombre = `Sauce Labs Backpack` |
-| TC-04 | `test_04_validar_interfaz` | Validación de UI | Menú lateral y filtro visibles |
-| TC-05 | `test_05_agregar_carrito` | Agregar primer producto | El botón cambia a `Remove` |
-| TC-06 | `test_06_contador_carrito` | Verificar contador del carrito | Badge del carrito = `1` |
-| TC-07 | `test_07_navegar_carrito` | Navegar al carrito | Redirección a `/cart.html` |
-| TC-08 | `test_08_comprobar_producto_carrito` | Verificar producto en el carrito | El item agregado aparece en el carrito |
-
----
-
-## 🔄 Orden de ejecución
-
-Los tests están pensados para correr **en orden secuencial** dentro de una misma sesión de navegador (fixture `driver` con `scope="module"`), simulando un flujo real de usuario:
-
-```
-Login → Catálogo → UI → Agregar al carrito → Contador → Ir al carrito → Verificar producto
-```
-
-Cada test valida un paso del flujo, y los asserts están redactados con mensajes claros que indican qué se esperaba y qué se obtuvo.
-
----
-
-## 📊 Reporte de resultados
-
-El reporte HTML se genera en `reports/reporte_preentrega.html` y puede abrirse directamente en el navegador. Incluye:
-
-- Estado de cada test (pass / fail / skip).
-- Duración de ejecución.
-- Detalle de fallos con traceback.
-- Capturas de pantalla asociadas a fallos (si aplica).
-
----
-
-## Evidencias
-
-- **Capturas automáticas:** en `reports/FAIL_*.png` cuando un test falla.
-- **Logs de ejecución:** salida de la consola al correr `pytest -v`.
-
----
-
-## 📝 Buenas prácticas aplicadas
-
-- Uso de **esperas explícitas** (`WebDriverWait` + `expected_conditions`) para evitar fallos por timing.
-- **Fixtures de pytest** con `scope="module"` para reutilizar el driver.
-- Tests **independientes** entre sí: cada test valida su propio flujo.
-- Separación de **código de test** (`tests/`) y **funciones auxiliares** (`utils/`).
-- Nomenclatura descriptiva para tests, funciones y variables.
-- Comentarios explicativos en los puntos clave del código.
-
----
-
-## 👤 Autor
-
-**Ailin Nicliz**
-Curso: Automatización QA – Talento Tech 2026
-Repositorio: [https://github.com/ailuni12/pre-entrega-automation-testing-ailin-nicliz](https://github.com/ailuni12/pre-entrega-automation-testing-ailin-nicliz)
-
----
-
-## Licencia
-
-Proyecto con fines educativos.
